@@ -93,7 +93,7 @@
       "url": "",
       "startDate": "2015-05-02",
       "endDate": "2015-05-22",
-      "summary": "Volunteered in the earthquake relief program in Nepal. My work involved distributing relief materials including food, blankets and tents to the affected people. I also worked in the installation of temporary shelters and toilets along with data collection regarding the damage caused by the earthquake.",
+      "summary": "Distributed food, blankets, and tents after the earthquake in Nepal. I also helped set up temporary shelters and toilets and collected data on earthquake damage.",
       "highlights": []
     }
   ],
@@ -145,31 +145,31 @@
       "date": "2020-01-04",
       "awarder": "Fusemachines Inc.",
       "url": "https://drive.google.com/file/d/1MfCNPjHFjxE3KVB-yyUIVvsAvOIROSiN/view?usp=drive_link",
-      "summary": "Award given for dedication and excellence in the project of Push Notification Recommendation System"
+      "summary": "Recognized for my work on a recommendation system for push notifications."
     },
     {
       "title": "Private and Secure AI Scholarship",
       "date": "2019-08-04",
       "awarder": "Facebook and Udacity",
-      "summary": "Ranked in top 200/5000 in a challenge course and got a scholarship for Computer Vision Nanodegree"
+      "summary": "Placed in the top 200 of 5,000 participants and received a scholarship for the Computer Vision Nanodegree."
     },
     {
       "title": "AI Fellowship",
       "date": "2017-12-17",
       "awarder": "Fusemachines Inc.",
-      "summary": "Ranked in top 20 and got a fellowship for Edx AI Micromaster course from Columbia University"
+      "summary": "Placed in the top 20 and earned a fellowship for Columbia University’s Artificial Intelligence MicroMasters program on edX."
     },
     {
       "title": "Best Engineering Award, Panasonic Award",
       "date": "2016-07-11",
       "awarder": "ABU Robocon",
-      "summary": "Represented Nepal in ABU Robocon 2016 and won award for consistent performance in control and navigation of an autonomous robot"
+      "summary": "Represented Nepal at ABU Robocon 2016. Our team was recognized for the control and navigation of our autonomous robot."
     },
     {
-      "title": "Fellowship for Bachelor's",
+      "title": "Undergraduate scholarship",
       "date": "2013-08-21",
-      "awarder": "Institue of Engineering, Pulchowk Campus",
-      "summary": "Ranked among top 100 out of 15000 applicants and got a full scholarship for Bachelor's in Electronics and Communication Engineering"
+      "awarder": "Institute of Engineering, Pulchowk Campus",
+      "summary": "Ranked among the top 100 of 15,000 applicants and earned a full scholarship to study electronics and communication engineering."
     }
   ],
   "certificates": [
@@ -219,7 +219,7 @@
       "name": "A Complete Reinforcement Learning System",
       "date": "2020-07-20",
       "issuer": "Coursera",
-      "url": "http://coursera.org/verify/TSHF6H7PVVEW"
+      "url": "https://www.coursera.org/verify/TSHF6H7PVVEW"
     }
   ],
   "languages": [
@@ -313,16 +313,16 @@
   "publications": [
     {
       "name": "Completing Radio Map Tensors via Factor Diffusion Posterior Sampling",
-      "publisher": "IEEE Journal of Selected Topics in Signal Processing (accepted)",
+      "publisher": "IEEE Journal of Selected Topics in Signal Processing",
       "releaseDate": "2026",
-      "url": "https://arxiv.org/abs/2610.15980",
+      "url": "https://doi.org/10.1109/JSTSP.2026.3754669",
       "summary": "Le Xu, Rajesh Shrestha, and Xiao Fu."
     },
     {
       "name": "Taming Score-Based Denoisers in ADMM: A Convergent Plug-and-Play Framework",
       "publisher": "ICLR",
       "releaseDate": "2026",
-      "url": "https://openreview.net/forum?id=BiXwSIIMIq",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/16e18fa3b3add076c30f2a2598f03031-Abstract-Conference.html",
       "summary": "Rajesh Shrestha and Xiao Fu."
     },
     {

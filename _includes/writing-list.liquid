@@ -1,0 +1,21 @@
+{% assign articles = include.posts | default: site.posts %}
+{% for post in articles limit: include.limit %}
+  <article class="rs-essay{% unless post.cover %} rs-text-only{% endunless %}">
+    {% if post.cover %}
+      <a href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.cover | relative_url }}" width="320" height="180" alt="" loading="lazy"></a>
+    {% endif %}
+    <div>
+      <div class="rs-eyeline"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time> <span>·</span> {{ post.content | strip_html | number_of_words | divided_by: 200 | plus: 1 }} min read</div>
+      {% if page.url == '/' %}
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      {% else %}
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      {% endif %}
+      <p>{{ post.description }}</p>
+      <div class="rs-links">
+        <a href="{{ post.url | relative_url }}">Read article <span aria-hidden="true">→</span></a>
+        {% if post.experiments %}<a href="{{ post.url | relative_url }}#sampling-experiments">Try the six demos <span aria-hidden="true">→</span></a>{% endif %}
+      </div>
+    </div>
+  </article>
+{% endfor %}

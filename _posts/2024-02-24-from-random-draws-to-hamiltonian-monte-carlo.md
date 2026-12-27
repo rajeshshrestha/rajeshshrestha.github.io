@@ -1,5 +1,7 @@
 ---
 layout: post
+cover: /assets/img/research/sampling.svg
+experiments: true
 title: "From Random Draws to Hamiltonian Monte Carlo"
 date: 2024-02-24 09:00:00-0800
 author: Rajesh Shrestha

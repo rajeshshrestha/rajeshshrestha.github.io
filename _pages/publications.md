@@ -2,14 +2,11 @@
 layout: page
 permalink: /publications/
 title: Publications
-description: Publications by categories in reversed chronological order.
+description: Journal articles, conference papers, and preprints, grouped by year.
 nav: true
 nav_order: 2
 ---
 
-<!-- _pages/publications.md -->
-<div class="publications">
-
-{% bibliography %}
-
+<div class="rs-papers rs-all">
+{% bibliography --template research-paper %}
 </div>

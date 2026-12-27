@@ -1,0 +1,18 @@
+<div class="rs-projects">
+  {% for project in site.data.research_code %}
+    {% assign repository = site.github_username | prepend: 'https://github.com/' | append: '/' | append: project.repo %}
+    <section class="rs-project">
+      <i class="fa-solid {{ project.icon }}" aria-hidden="true"></i>
+      <div>
+        <h2><a href="{{ repository }}">{{ project.title }}</a></h2>
+        <p>{{ project.description }}</p>
+        <div class="rs-links">
+          <a href="{{ repository }}" aria-label="Repository for {{ project.title | escape }}"><i class="fa-brands fa-github" aria-hidden="true"></i>Repository</a>
+          {% if project.paper %}<a href="{{ project.paper }}">Paper ↗</a>{% endif %}
+          {% if project.demos %}<a href="{{ project.demos | relative_url }}">Try the demos →</a>{% endif %}
+        </div>
+      </div>
+    </section>
+  {% endfor %}
+  <p class="rs-note"><a href="https://github.com/{{ site.github_username }}?tab=repositories">More projects on GitHub ↗</a></p>
+</div>

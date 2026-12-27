@@ -1,0 +1,2 @@
+{% assign dates = include.entry.startDate | append: ',' | append: include.entry.endDate | split: ',' %}
+{% for stamp in dates %}{% if stamp.size >= 7 %}{{ stamp | slice: 0, 7 | append: '-01' | date: '%b %Y' }}{% else %}{{ stamp }}{% endif %}{% unless forloop.last %} – {% endunless %}{% endfor %}
