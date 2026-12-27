@@ -10,7 +10,9 @@ layout: default
   <article>
     <div class="table-responsive">
       <table class="table table-sm table-borderless">
+        {% assign research_posts = page.posts | where_exp: 'post', "post.categories contains 'research'" %}
         {% for post in page.posts %}
+          {% if research_posts.size > 0 and post.categories contains 'sample-posts' %}{% continue %}{% endif %}
           <tr>
             <th scope="row">{{ post.date | date: '%b %d, %Y' }}</th>
             <td>

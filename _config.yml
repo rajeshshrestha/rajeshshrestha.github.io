@@ -256,7 +256,8 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt"]
+  # The pinned Uglifier cannot parse the ES modules used by the sampling demos.
+  exclude: ["robots.txt", "assets/js/sampling-*.js"]
   uglifier_args:
     harmony: true
 
