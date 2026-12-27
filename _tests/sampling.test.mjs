@@ -126,3 +126,27 @@ test("HMC saves only endpoints in the trace and rejects unstable proposals", () 
   assert.equal(unstable.accepted, 0);
   assert.equal(unstable.variance, 0);
 });
+
+test("the worked examples in the figures match the lab simulations", () => {
+  const p = { rho: 0.995, radius: 0.3, epsilon: 0.05, steps: 100 };
+  const walk = simulate("metropolis", p, 120, seed);
+  const hmc = simulate("hmc", p, 120, seed);
+  close(walk.points[4].projection, 0.45, 0.005);
+  close(hmc.points[4].projection, 14.77, 0.005);
+  assert.ok(hmc.points.some((t) => t.projection < -10));
+
+  assert.deepEqual(
+    [0.25, 0.5, 0.75].map((u) => +quantile(u, 1).toFixed(2)),
+    [0.29, 0.69, 1.39],
+  );
+  const halfway = (x) => 0.5 * envelope(2.3, 1) * normal(x, 0, 2.3);
+  assert.ok(halfway(-2) < mixture(-2));
+  assert.ok(halfway(0) > mixture(0));
+
+  const six = simulate("importance", { mu: -1, width: 1.6 }, 6, seed);
+  const right = six.points.filter((t) => t.x > 0);
+  assert.equal(right.length, 1);
+  close(right[0].x, 1.42, 0.005);
+  close(right[0].w / six.totalWeight, 0.45, 0.0005);
+  close(six.ess, 3.19, 0.005);
+});

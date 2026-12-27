@@ -12,6 +12,8 @@ function surface(canvas) {
   ctx.lineJoin = "round";
   ctx.lineCap = "round";
   const style = getComputedStyle(canvas);
+  const family =
+    style.getPropertyValue("--rs-sans").trim() || "system-ui, sans-serif";
   const colors = {};
   for (const key of [
     "ink",
@@ -57,7 +59,7 @@ function surface(canvas) {
     weight = 400,
   ) {
     ctx.fillStyle = color;
-    ctx.font = weight + " 11.5px system-ui, sans-serif";
+    ctx.font = weight + " 12px " + family;
     ctx.textAlign = align;
     ctx.textBaseline = "middle";
     ctx.fillText(text, x, y);

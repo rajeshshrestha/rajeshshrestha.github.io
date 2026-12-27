@@ -1,4 +1,5 @@
-/* Local to the six in-article experiments. */
+/* The article figures and interactive experiments share one palette. */
+.sampling-figure,
 .sampling-lab,
 #sampling-experiments {
   --sl-ink: #192b3c;
@@ -14,6 +15,7 @@
   font-variant-numeric: tabular-nums;
   scroll-margin-top: 5rem;
 }
+html[data-theme="dark"] .sampling-figure,
 html[data-theme="dark"] .sampling-lab,
 html[data-theme="dark"] #sampling-experiments {
   --sl-ink: #e8eef4;
@@ -141,6 +143,14 @@ html[data-theme="dark"] #sampling-experiments {
   height: 3px;
   background: var(--sl-purple);
   border-radius: 3px;
+}
+#lab-rejection .sl-legend span:first-child::before,
+#lab-importance .sl-legend span:first-child::before {
+  width: 22px;
+  height: 0;
+  background: none;
+  border-top: 2px dashed var(--sl-purple);
+  border-radius: 0;
 }
 .sampling-lab .sl-legend span:nth-child(2)::before {
   background: var(--sl-teal);
