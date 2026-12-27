@@ -3,8 +3,8 @@
   contents:
     - name: Full Name
       value: Rajesh Shrestha
-    - name: Role
-      value: Computer Science Ph.D. researcher, Oregon State University
+    - name: Degree
+      value: Ph.D. in Computer Science, Oregon State University
     - name: Research
       value: Generative AI, diffusion and flow models, multimodal and representation learning, computer vision, numerical optimization, scalable machine learning, and inverse problems
 - title: Education
@@ -12,9 +12,9 @@
   contents:
     - title: Ph.D. in Computer Science, minor in Artificial Intelligence
       institution: Oregon State University
-      year: 2021–present
+      year: 2021–2026
       description:
-        - Expected graduation December 2026; GPA 4.0.
+        - Graduated in December 2026 with a GPA of 4.0.
         - Advised by Prof. Xiao Fu.
     - title: Bachelor's in Electronics and Communication Engineering
       institution: Pulchowk Campus, Institute of Engineering
@@ -26,7 +26,7 @@
   contents:
     - title: Graduate Research Assistant
       institution: Oregon State University
-      year: 2021–present
+      year: Sep 2021 – Dec 2026
       description:
         - Diffusion models, optimization-based inference, and interactive learning.
     - title: Machine Learning Engineer
