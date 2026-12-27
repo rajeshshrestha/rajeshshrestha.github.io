@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<div class="rs-page">
+  <header class="rs-page-title">
+    {% if page.type == 'year' %}
+      <h1>Writing from {{ page.date | date: '%Y' }}</h1>
+    {% else %}
+      {% assign words = page.title | replace: '-', ' ' | split: ' ' %}
+      <h1>{% for word in words %}{{ word | capitalize }}{% unless forloop.last %}{{ ' ' }}{% endunless %}{% endfor %}</h1>
+    {% endif %}
+    <a href="{{ '/blog/' | relative_url }}">← All posts</a>
+  </header>
+  {% include writing-list.liquid posts=page.posts %}
+</div>

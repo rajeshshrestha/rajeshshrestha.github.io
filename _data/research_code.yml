@@ -1,0 +1,25 @@
+- title: AC-DC denoising in ADMM
+  repo: ACDC
+  icon: fa-layer-group
+  description: A PyTorch implementation of our ICLR 2026 method. Run image restoration experiments in super-resolution, inpainting, deblurring, and phase retrieval.
+  paper: https://proceedings.iclr.cc/paper_files/paper/2026/hash/16e18fa3b3add076c30f2a2598f03031-Abstract-Conference.html
+- title: MIMO channel estimation from bits
+  repo: MIMO-estimation-from-bits
+  icon: fa-signal
+  description: MATLAB experiments for recovering downlink wireless channels from compressed and quantized feedback.
+  paper: https://doi.org/10.1109/TSP.2025.3593414
+- title: Exploratory training
+  repo: exploratory-training-simulation
+  icon: fa-users
+  description: Simulations of interactive learning when annotators learn about the data and change how they label examples.
+  paper: https://doi.org/10.1145/3589280
+- title: Sampling methods
+  repo: SamplingMethods
+  icon: fa-chart-line
+  description: Explore probability distributions with Jupyter and Mathematica notebooks, or compare six sampling methods in your browser.
+  demos: /blog/2024/from-random-draws-to-hamiltonian-monte-carlo/#sampling-experiments
+- title: Natural gradient methods
+  repo: NaturalGradientAnalysis
+  icon: fa-compass
+  description: Experiments on natural gradient optimization and practical approximations for large models.
+  paper: https://arxiv.org/abs/2303.05473
