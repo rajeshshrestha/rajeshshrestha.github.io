@@ -254,7 +254,7 @@ html[data-theme="dark"] .rs-sun {
   gap: 6%;
   align-items: center;
   position: relative;
-  padding: 56px 0 54px;
+  padding: 42px 0;
 }
 .rs-intro {
   position: relative;
@@ -620,13 +620,15 @@ html[data-theme="dark"] .rs-sun {
   }
   .rs-main .rs-hero {
     gap: 5%;
-    padding: 58px 0;
   }
   .rs-portrait {
     width: 92%;
   }
 }
 @media (max-width: 820px) {
+  .rs-menu .rs-work-link {
+    display: none;
+  }
   .rs-nav,
   .rs-menu {
     gap: 17px;
@@ -635,7 +637,6 @@ html[data-theme="dark"] .rs-sun {
     font-size: 14px;
   }
   .rs-main .rs-hero {
-    padding: 52px 0;
     grid-template-columns: 1fr 30%;
   }
   .rs-main .rs-hero h1 {
@@ -694,7 +695,7 @@ html[data-theme="dark"] .rs-sun {
   }
   .rs-main .rs-hero {
     display: block;
-    padding: 41px 0 38px;
+    padding: 42px 0;
   }
   .rs-main .rs-hero h1 {
     font-size: clamp(2.9rem, 9vw, 3.8rem);
@@ -803,7 +804,7 @@ html[data-theme="dark"] .rs-sun {
     line-height: 0.98;
   }
   .rs-main .rs-hero {
-    padding-top: 36px;
+    padding: 36px 0;
   }
   .rs-main .rs-hero .rs-kicker {
     max-width: 62%;

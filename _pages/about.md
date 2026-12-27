@@ -8,8 +8,6 @@ profile:
   image: rajesh-shrestha-portrait.jpg
 ---
 
-In nearly three years at [Fusemachines](https://fusemachines.com/), I built training pipelines, deployed models, and ran A/B tests. I also worked on document extraction and Nepali speech recognition.
-
-I earned my Ph.D. in Computer Science at [Oregon State University](https://oregonstate.edu/), where I studied image and signal recovery with [Prof. Xiao Fu](https://web.engr.oregonstate.edu/~fuxia/). My work spans computer vision, multimodal learning, and representation learning.
+I spent nearly three years at [Fusemachines](https://fusemachines.com/), working on recommendations, document extraction, and Nepali speech recognition. I earned my Ph.D. in Computer Science at [Oregon State University](https://oregonstate.edu/), where I studied image and signal recovery with [Prof. Xiao Fu](https://web.engr.oregonstate.edu/~fuxia/).
 
 I’m interested in applied scientist, research scientist, and ML engineer roles.

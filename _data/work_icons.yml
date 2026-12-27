@@ -24,3 +24,5 @@ gradient:
   description: "Two optimization paths approach a minimum along an elongated quadratic valley."
 sampling:
   description: "Hamiltonian Monte Carlo trajectories follow a correlated Gaussian distribution."
+recommendations:
+  description: "A recommendation model routes notifications to two variants in an A/B test."

@@ -124,3 +124,7 @@
 <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url | bust_file_cache }}">
 <link rel="stylesheet" href="{{ '/assets/css/work-icons.css' | relative_url | bust_file_cache }}">
 <script defer src="{{ '/assets/js/work-icons.js' | relative_url | bust_file_cache }}"></script>
+{% if page.layout == 'about' %}
+  <link rel="stylesheet" href="{{ '/assets/css/selected-work.css' | relative_url | bust_file_cache }}">
+  <script defer src="{{ '/assets/js/selected-work.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
