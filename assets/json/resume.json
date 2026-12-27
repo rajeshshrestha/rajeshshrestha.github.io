@@ -1,12 +1,12 @@
 {
   "basics": {
     "name": "Rajesh Shrestha",
-    "label": "Computer Science Ph.D. Researcher",
+    "label": "Ph.D. in Computer Science",
     "image": "",
     "email": "rajesh.45npt@gmail.com",
     "phone": "",
     "url": "https://rajeshshrestha.github.io/",
-    "summary": "Computer Science Ph.D. researcher at Oregon State University, advised by Prof. Xiao Fu, with expected graduation in December 2026. Research interests include generative AI, diffusion and flow models, multimodal and representation learning, computer vision, numerical optimization, scalable machine learning, and inverse problems. Approximately three years of industry ML engineering experience at Fusemachines.",
+    "summary": "I earned my Ph.D. in Computer Science from Oregon State University in December 2026, with a minor in Artificial Intelligence. My doctoral advisor was Prof. Xiao Fu. My research focuses on generative AI, diffusion and flow models, multimodal learning, computer vision, numerical optimization, and inverse problems. Before my Ph.D., I spent about three years as a machine learning engineer at Fusemachines.",
     "location": {
       "address": "",
       "postalCode": "97330",
@@ -38,14 +38,14 @@
       "position": "Graduate Research Assistant",
       "url": "https://www.oregonstate.edu/",
       "startDate": "2021-09",
-      "endDate": "",
+      "endDate": "2026-12",
       "summary": "Generative modeling, optimization-based inference, and interactive learning.",
       "highlights": [
         "Developed a convergent plug-and-play framework integrating score-based denoisers into ADMM (first-author ICLR 2026 paper).",
-        "Design conditioning and sampling algorithms that adapt pretrained diffusion models to inverse problems without task-specific retraining.",
-        "Study synchronization in diffusion and flow models for correlated generations and shared structure.",
-        "Develop scalable ADMM algorithms and recoverability guarantees for compressed and quantized measurements.",
-        "Collaborate with OSU Physics on single-pixel spectral reconstruction using diffusion and representation-learning priors.",
+        "Designed conditioning and sampling algorithms that adapt pretrained diffusion models to inverse problems without task-specific retraining.",
+        "Studied synchronization in diffusion and flow models for correlated generations and shared structure.",
+        "Developed scalable ADMM algorithms and recoverability guarantees for compressed and quantized measurements.",
+        "Collaborated with OSU Physics on single-pixel spectral reconstruction using diffusion and representation-learning priors.",
         "Developed interactive learning methods for noisy and evolving human feedback with Prof. Arash Termehchy."
       ]
     },
@@ -102,10 +102,10 @@
       "institution": "Oregon State University",
       "location": "Corvallis, USA",
       "url": "https://www.oregonstate.edu/",
-      "area": "Computer Science, with a minor in Artificial Intelligence",
-      "studyType": "Ph.D. in Computer Science (expected December 2026)",
+      "area": "Minor in Artificial Intelligence",
+      "studyType": "Ph.D. in Computer Science",
       "startDate": "2021-09",
-      "endDate": "",
+      "endDate": "2026-12",
       "score": "4.0",
       "courses": [
         "Machine Learning",

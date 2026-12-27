@@ -8,7 +8,7 @@ middle_name:
 last_name: Shrestha
 email: rajesh.45npt@gmail.com
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Rajesh Shrestha is a Computer Science Ph.D. researcher at Oregon State University working on generative AI, inverse problems, and numerical optimization.
+  Rajesh Shrestha earned his Ph.D. in Computer Science from Oregon State University in December 2026. His research focuses on generative AI, inverse problems, and numerical optimization.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.

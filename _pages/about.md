@@ -2,7 +2,7 @@
 layout: about
 title: About
 permalink: /
-subtitle: Ph.D. researcher in Computer Science · <a href="https://oregonstate.edu">Oregon State University</a>
+subtitle: Ph.D. in Computer Science · <a href="https://oregonstate.edu">Oregon State University</a>
 
 profile:
   align: right
@@ -19,7 +19,7 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
 
-I am a **Computer Science Ph.D. researcher at Oregon State University**, advised by [Prof. Xiao Fu](https://web.engr.oregonstate.edu/~fuxia/), with a minor in Artificial Intelligence. My expected graduation is **December 2026**.
+I earned my **Ph.D. in Computer Science** from Oregon State University in **December 2026**, with a minor in Artificial Intelligence. My doctoral advisor was [Prof. Xiao Fu](https://web.engr.oregonstate.edu/~fuxia/).
 
 My research interests span **generative AI, diffusion and flow models, multimodal and representation learning, computer vision, numerical optimization, scalable machine learning, and inverse problems**. I develop methods that use pretrained diffusion and score-based models as priors for inference from noisy, incomplete, and quantized observations. Applications include image restoration, hyperspectral and single-pixel spectral reconstruction, radio-map estimation, and wireless channel recovery.
 
