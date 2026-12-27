@@ -1,0 +1,10 @@
+{% assign work_art = site.data.work_icons[include.kind] %}
+{% assign work_template = 'work-icons/' | append: include.kind | append: '.liquid' %}
+{% assign figure_base = '/assets/img/research/figures/' | relative_url %}
+<a class="work-icon work-{{ include.kind }}" href="{{ work_art.source | default: include.url | escape }}"
+   title="{{ work_art.credit | default: work_art.description | escape }}"
+   aria-label="{{ work_art.credit | default: include.name | escape }}. {{ work_art.description | escape }}">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 136" aria-hidden="true" focusable="false">
+    {% include {{ work_template }} %}
+  </svg>
+</a>

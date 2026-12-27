@@ -8,9 +8,9 @@ middle_name:
 last_name: Shrestha
 email: rajesh.45npt@gmail.com
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Rajesh Shrestha earned his Ph.D. in Computer Science from Oregon State University in December 2026. His research focuses on generative AI, inverse problems, and numerical optimization.
+  Rajesh Shrestha studies generative models, multimodal learning, and representation learning, with applications in computer vision, imaging, and wireless sensing.
 footer_text: ""
-keywords: Rajesh Shrestha, generative AI, diffusion models, inverse problems, optimization, signal processing
+keywords: Rajesh Shrestha, generative models, multimodal learning, representation learning, computer vision, diffusion models, flow models, inverse problems, optimization, signal processing, interactive learning
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: mark.svg # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 

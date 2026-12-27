@@ -1,0 +1,8 @@
+- title: Generative models
+  description: I study how to guide diffusion and flow models during sampling. One question is how to make several generated images share structure while allowing their details to vary.
+- title: Multimodal and representation learning
+  description: I’m interested in how models connect language, images, and video. I’ve studied text guidance in image generation and used vision transformers to find where one action ends and another begins in a video.
+- title: Optimization and inverse problems
+  description: I study what we can recover from noisy or incomplete measurements. My work includes wireless channel estimation and a collaboration with Oregon State physicists to reconstruct spectra from a single-pixel sensor.
+- title: Interactive learning and ML systems
+  description: I study how people change their labeling decisions as they learn about a dataset. In industry, I built recommendation pipelines and worked on document understanding and Nepali speech recognition.

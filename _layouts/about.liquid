@@ -6,7 +6,7 @@ layout: default
     <div class="rs-intro">
       <p class="rs-kicker">Machine learning researcher</p>
       <h1 id="name">{{ site.first_name }} {{ site.last_name }}</h1>
-      <p class="rs-lead">I use diffusion models and optimization to recover images and wireless signals from noisy, incomplete measurements.</p>
+      <p class="rs-lead">My research spans generative modeling, multimodal learning, and representation learning for images, video, and sensor data.</p>
       <div class="rs-bio">{{ content }}</div>
       <div class="rs-contact">
         <a class="rs-button" href="{{ '/assets/pdf/Resume_Professional.pdf' | relative_url }}" download="Rajesh_Shrestha_CV.pdf">
@@ -22,7 +22,7 @@ layout: default
     </div>
     <figure class="rs-portrait">
       <picture>
-        <source type="image/webp" srcset="/assets/img/rajesh-shrestha-portrait-480.webp 480w, /assets/img/rajesh-shrestha-portrait-800.webp 800w" sizes="(max-width: 720px) 120px, 288px">
+        <source type="image/webp" srcset="/assets/img/rajesh-shrestha-portrait-480.webp 480w, /assets/img/rajesh-shrestha-portrait-800.webp 800w" sizes="(max-width: 720px) 120px, 236px">
         <img src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="Rajesh Shrestha" width="480" height="558" fetchpriority="high">
       </picture>
     </figure>
@@ -30,11 +30,26 @@ layout: default
 
   <section class="rs-section" aria-labelledby="selected-work">
     <div class="rs-heading">
-      <h2 id="selected-work">Selected research</h2>
+      <h2 id="selected-work">Selected work</h2>
       <a class="rs-more" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
     </div>
     <div class="rs-papers rs-featured">
       {% bibliography --template research-paper --group_by none --query @*[featured=true]* %}
+    </div>
+  </section>
+
+  <section class="rs-section rs-interests" aria-labelledby="interests">
+    <div class="rs-heading">
+      <h2 id="interests">Research interests</h2>
+      <a class="rs-more" href="{{ '/repositories/' | relative_url }}">Research code <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="rs-topics">
+      {% for topic in site.data.research_interests %}
+        <div>
+          <h3>{{ topic.title }}</h3>
+          <p>{{ topic.description }}</p>
+        </div>
+      {% endfor %}
     </div>
   </section>
 
