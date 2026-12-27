@@ -4,9 +4,9 @@ layout: default
 <article class="rs-home">
   <section class="rs-hero" aria-labelledby="name">
     <div class="rs-intro">
-      <p class="rs-kicker">Machine learning researcher</p>
+      <p class="rs-kicker">{{ page.role | escape }}</p>
       <h1 id="name">{{ site.first_name }} {{ site.last_name }}</h1>
-      <p class="rs-lead">My research spans generative modeling, multimodal learning, and representation learning for images, video, and sensor data.</p>
+      <p class="rs-lead">{{ page.intro | escape }}</p>
       <div class="rs-bio">{{ content }}</div>
       <div class="rs-contact">
         <a class="rs-button" href="{{ '/assets/pdf/Resume_Professional.pdf' | relative_url }}" download="Rajesh_Shrestha_CV.pdf">
