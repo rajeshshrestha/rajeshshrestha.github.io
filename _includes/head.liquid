@@ -128,3 +128,8 @@
   <link rel="stylesheet" href="{{ '/assets/css/selected-work.css' | relative_url | bust_file_cache }}">
   <script defer src="{{ '/assets/js/selected-work.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
+{% if page.experiments %}
+  <link rel="stylesheet" href="{{ '/assets/css/sampling-labs.css' | relative_url | bust_file_cache }}">
+  <link rel="stylesheet" href="{{ '/assets/css/sampling-figures.css' | relative_url | bust_file_cache }}">
+  <script type="module" src="{{ '/assets/js/sampling-figures.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}

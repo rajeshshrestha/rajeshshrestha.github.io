@@ -1,0 +1,158 @@
+{% comment %}The SVG panels are generated from the public demo models by _scripts/sampling-figures.mjs.{% endcomment %}
+{% case include.name %}
+{% when 'compare' %}
+<figure class="sampling-figure" id="chain-comparison">
+  <div class="sf-frame">
+    <div class="sf-pair">
+      <div class="sf-chain">
+        <div class="sf-heading">Random-walk Metropolis</div>
+        <div class="sf-sub">Proposal radius 0.3</div>
+        {% include sampling/metropolis.svg %}
+      </div>
+      <div class="sf-chain">
+        <div class="sf-heading">Hamiltonian Monte Carlo</div>
+        <div class="sf-sub">100 leapfrog steps per proposal</div>
+        {% include sampling/hmc.svg %}
+      </div>
+    </div>
+    <div class="sf-control" hidden>
+      <label for="sf-proposal">Proposal</label>
+      <input id="sf-proposal" type="range" min="1" max="120" value="120">
+      <output for="sf-proposal">120 / 120</output>
+    </div>
+  </div>
+  <figcaption><b>Figure 1.</b> Both chains start at the origin. The purple ellipses trace the target density. Teal dots mark visited states and orange dots mark the current state. The lower plots track position along the ridge, (x₁ + x₂)/√2, on identical scales.</figcaption>
+</figure>
+{% when 'quantiles' %}
+<figure class="sampling-figure" id="equal-probability">
+  <div class="sf-frame sf-split">
+    <div>{% include sampling/quantiles.svg %}</div>
+    <div class="sf-notes">
+      <div class="sf-heading">Four equal chances</div>
+      <p>Follow the first band. A quarter of the draws land between <strong>0 and 0.29</strong>.</p>
+      <p>The last band holds the same probability, spread from <strong>1.39 to infinity</strong>.</p>
+    </div>
+  </div>
+  <figcaption><b>Figure 2.</b> The inverse CDF maps four equally likely intervals to the quartiles of an exponential distribution with rate 1. The arrow marks the unbounded tail.</figcaption>
+</figure>
+{% when 'envelope' %}
+<figure class="sampling-figure" id="rejection-decision">
+  <div class="sf-frame sf-split">
+    <div>
+      <div class="sf-key"><span class="sf-line">Target</span><span class="sf-dash">Envelope</span></div>
+      {% include sampling/envelope.svg %}
+    </div>
+    <div class="sf-notes">
+      <div class="sf-heading">Halfway up the envelope</div>
+      <p>Use the same uniform draw, <strong>u = 0.5</strong>, at two different positions.</p>
+      <p><b class="sf-good">Keep at x = −2.</b> The dot falls below the target curve.</p>
+      <p><b class="sf-warm">Reject at x = 0.</b> The cross lands in the gap above it.</p>
+    </div>
+  </div>
+  <figcaption><b>Figure 3.</b> The solid curve bounds the region we keep. The dashed envelope must cover both peaks and stay above the target in the tails.</figcaption>
+</figure>
+{% when 'weights' %}
+<figure class="sampling-figure" id="weight-shares">
+  <div class="sf-frame sf-split">
+    <div>{% include sampling/weights.svg %}</div>
+    <div class="sf-notes">
+      <div class="sf-heading">Six draws, unequal influence</div>
+      <p>The proposal favors the left peak. The draw at <strong>x ≈ 1.42</strong> is the only one on the right, and it carries <b class="sf-warm">45% of the weight</b>.</p>
+      <p>These six draws have an effective sample size of <strong>3.19</strong>.</p>
+    </div>
+  </div>
+  <figcaption><b>Figure 4.</b> The first six draws in the importance sampling demo, in order. The dashed line shows the share each would have if all weights were equal.</figcaption>
+</figure>
+{% when 'repeat' %}
+<figure class="sampling-figure" id="recorded-states">
+  <div class="sf-frame sf-split">
+    <svg viewBox="0 0 400 210" role="img" aria-label="Proposals one, three, two and zero produce the states one, one, one and zero. Rejecting three and two repeats the previous state.">
+      <text x="14" y="23" class="sf-axis">Proposal</text>
+      <text x="14" y="170" class="sf-axis">State</text>
+      <path class="sf-grid" d="M119 45V167M197 45V167M275 45V167M353 45V167"/>
+      <path class="sf-step-a" d="M119 49V141m-5-7 5 7 5-7M353 49V141m-5-7 5 7 5-7"/>
+      <path class="sf-carry" d="M119 167H275"/>
+      <g class="sf-cross"><path d="M190 84l14 14m-14 0 14-14M268 84l14 14m-14 0 14-14"/></g>
+      {% assign proposals = '1,3,2,0' | split: ',' %}
+      {% assign recorded = '1,1,1,0' | split: ',' %}
+      {% for value in proposals %}
+        {% assign cx = forloop.index0 | times: 78 | plus: 119 %}
+        <g transform="translate({{ cx }} 0)" text-anchor="middle">
+          <circle class="sf-proposal" cy="24" r="18"/>
+          <text y="29" class="sf-value">{{ value }}</text>
+          <circle class="sf-record" cy="167" r="18"/>
+          <text y="172" class="sf-value">{{ recorded[forloop.index0] }}</text>
+          {% if forloop.first or forloop.last %}
+            <text y="204" class="sf-good">Move</text>
+          {% else %}
+            <text y="204" class="sf-warm">Stay</text>
+          {% endif %}
+        </g>
+      {% endfor %}
+    </svg>
+    <div class="sf-notes">
+      <div class="sf-heading">Two rejections, four states</div>
+      <p>Start at zero. The chain moves to 1, rejects the next two proposals, then returns to zero.</p>
+      <p>Its four recorded values average <strong>0.75</strong>. Keeping only the two moves would give <strong>0.50</strong>.</p>
+    </div>
+  </div>
+  <figcaption><b>Figure 5.</b> A one-dimensional example. The chain spends three steps at 1, so that value contributes three times to the estimate.</figcaption>
+</figure>
+{% when 'axes' %}
+<figure class="sampling-figure" id="gibbs-directions">
+  <div class="sf-frame sf-pair">
+    <div>
+      <div class="sf-heading">Original coordinates</div>
+      <div class="sf-sub">Move <b class="sf-good">horizontally</b>, then <b class="sf-warm">vertically</b>.</div>
+      {% include sampling/gibbs.svg %}
+    </div>
+    <div>
+      <div class="sf-heading">Rotated coordinates</div>
+      <div class="sf-sub">Move <b class="sf-good">along</b> the ridge, then <b class="sf-warm">across</b> it.</div>
+      {% include sampling/rotated.svg %}
+    </div>
+  </div>
+  <figcaption><b>Figure 6.</b> One Gibbs sweep from the same starting point with the same two standard normal draws. I used a correlation of 0.9 here to make the two moves easier to see. The target stays fixed while the update directions change.</figcaption>
+</figure>
+{% when 'energy' %}
+<figure class="sampling-figure" id="energy-exchange">
+  <div class="sf-frame">
+    <div class="sf-split">
+      <div>
+        <svg viewBox="0 0 380 229" role="img" aria-label="An orange puck travels along a quadratic potential, fastest at the bottom and momentarily at rest at either turning point.">
+          <path d="M19 23.94Q190 358.06 361 23.94V191H19Z" class="sf-valley"/>
+          <path d="M38 59H342M190 59V191" class="sf-guide"/>
+          <path d="M19 23.94Q190 358.06 361 23.94" class="sf-envelope sf-wall"/>
+          <text x="190" y="24" text-anchor="middle" class="sf-axis">Potential energy</text>
+          <path d="M19 191H361M38 59V191M342 59V191" class="sf-grid"/>
+          <path id="sf-trail" d="M38 59Q114 191 190 191" class="sf-target"/>
+          <circle cx="38" cy="59" r="5" class="sf-start"/>
+          <circle cx="342" cy="59" r="5" class="sf-start"/>
+          <g id="sf-puck" transform="translate(190 191)">
+            <circle r="15" class="sf-halo"/>
+            <circle r="8" class="sf-now"/>
+          </g>
+          <g text-anchor="middle">
+            <text x="38" y="213">−2</text><text x="190" y="213">0</text><text x="342" y="213">2</text>
+            <text x="363" y="213" class="sf-axis">x</text>
+          </g>
+        </svg>
+      </div>
+      <div class="sf-notes">
+        <div class="sf-heading">Where the energy goes</div>
+        <div class="sf-energy"><span>Potential</span><b id="sf-u">0.00</b></div>
+        <div class="sf-meter"><span id="sf-potential"></span></div>
+        <div class="sf-energy"><span>Kinetic</span><b id="sf-k">2.00</b></div>
+        <div class="sf-meter"><span id="sf-kinetic"></span></div>
+        <div class="sf-energy sf-total"><span>Total energy</span><b>2.00</b></div>
+      </div>
+    </div>
+    <div class="sf-control" hidden>
+      <label for="sf-time">Travel time</label>
+      <input id="sf-time" type="range" min="0" max="180" step="1" value="90">
+      <output for="sf-time">t = 1.57</output>
+    </div>
+  </div>
+  <figcaption><b>Figure 7.</b> A half orbit for a one-dimensional standard normal with unit mass. The puck starts at x = −2, moves fastest at the bottom and comes to rest at x = 2 before turning back. This curve shows the potential, so the puck’s horizontal position is the sample coordinate.</figcaption>
+</figure>
+{% endcase %}
