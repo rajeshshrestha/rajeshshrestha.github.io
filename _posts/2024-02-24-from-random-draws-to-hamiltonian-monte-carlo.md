@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "From Random Draws to Hamiltonian Monte Carlo"
-date: 2026-12-27 09:00:00-0800
+date: 2024-02-24 09:00:00-0800
 author: Rajesh Shrestha
 description: "Why did a random walk that accepted 84% of its proposals explore so little of a two-dimensional Gaussian?"
 tags: probability sampling monte-carlo
