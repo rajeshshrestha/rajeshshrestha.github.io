@@ -1,0 +1,88 @@
+{% assign acdc = site.data.research_code | where: 'repo', 'ACDC' | first %}
+{% assign figures = '/assets/img/research/figures/' | relative_url %}
+<ol class="bibliography">
+  <li>
+    <article id="systems" class="rs-paper rs-illustrated">
+      {% include work-icon.liquid kind="recommendations" url="#pipeline" name="My contributions at Fusemachines" %}
+      <div>
+        <div class="rs-eyeline">Fusemachines · Machine learning engineer</div>
+        <h3>Testing recommendations in production</h3>
+        <p>I built Spark and AWS pipelines to train and update recommendation models for millions of daily push notifications. I ran A/B tests and mentored two ML engineers.</p>
+        <div class="rs-links">
+          <button class="rs-expand" type="button" aria-controls="pipeline" aria-expanded="false" hidden>My contributions</button>
+          <a href="{{ '/cv/#experience' | relative_url }}">Experience ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="rs-reveal rs-pipeline" id="pipeline">
+      <div>
+        <h4>Training and deployment</h4>
+        <p>I built and maintained data processing, training, and model refresh pipelines using Apache Spark, Jenkins, AWS Lambda, and Amazon Redshift.</p>
+      </div>
+      <div>
+        <h4>Experimentation</h4>
+        <p>I evaluated new models offline, deployed updates, and used A/B tests and counterfactual analysis to measure how the changes performed.</p>
+      </div>
+      <div>
+        <h4>Team leadership</h4>
+        <p>I earned two promotions, mentored two ML engineers, and helped with technical hiring and project planning.</p>
+      </div>
+    </div>
+  </li>
+  <li>
+    <article id="restoration" class="rs-paper rs-illustrated">
+      {% include work-icon.liquid kind="denoising" %}
+      <div>
+        <div class="rs-eyeline">ICLR 2026 · First author</div>
+        <h3 id="shrestha2026taming">Restoring detail lost to motion blur</h3>
+        <p>We adapted a pretrained diffusion model to restore blurry photos. On 100 FFHQ images with simulated motion blur, our method achieved <strong>30.00 dB</strong> average PSNR, compared with <strong>29.05 dB</strong> for DAPS.</p>
+        <div class="rs-links">
+          <button class="rs-expand" type="button" aria-controls="deblur" aria-expanded="false" hidden>Compare images</button>
+          <a href="{{ acdc.paper }}" aria-label="Image restoration paper at ICLR 2026">Paper ↗</a>
+          <a href="https://github.com/{{ site.github_username }}/{{ acdc.repo }}">PyTorch code ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="rs-reveal rs-compare" id="deblur">
+      <div class="rs-demo">
+        <div class="rs-pair">
+          <img width="246" height="246" alt="Motion-blurred portrait" src="{{ figures }}blurred.png">
+          <img width="256" height="256" alt="Portrait restored with AC-DC" src="{{ figures }}acdc.jpg">
+        </div>
+        <input id="split" aria-label="Adjust the boundary between blurred input and restored image" type="range" min="0" max="100" value="48" hidden>
+        <div class="rs-legend"><span>Input</span><span>Restoration</span></div>
+      </div>
+      <div>
+        <h4>Where did the detail go?</h4>
+        <p>Motion blur spreads the information in each pixel across neighboring pixels. <span class="rs-instruction" hidden>Drag the slider to compare the input on the left with our reconstruction on the right.</span></p>
+        <p>The example comes from <a href="{{ site.data.work_icons.denoising.source }}">Figure 4</a>. The averages above come from the motion deblurring experiment in <a href="https://arxiv.org/pdf/2603.10281#page=10">Table 1</a> for the Tweedie variant. Higher PSNR means less pixel error.</p>
+      </div>
+    </div>
+  </li>
+  <li>
+    <article id="text-guidance" class="rs-paper rs-illustrated">
+      {% include work-icon.liquid kind="guidance" %}
+      <div>
+        <div class="rs-eyeline">Multimodal learning · First author</div>
+        <h3 id="shrestha2023conditional">When does a text prompt shape an image?</h3>
+        <p>We changed the prompt from volcanoes to a spaniel at different points during image generation. Six pairs of images show when a new prompt can still change the subject.</p>
+        <div class="rs-links">
+          <button class="rs-expand" type="button" aria-controls="switcher" aria-expanded="false" hidden>Try the prompt switch</button>
+          <a href="https://arxiv.org/abs/2312.13253" aria-label="Paper on conditional image generation">Paper ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="rs-reveal rs-compare" id="switcher">
+      <div class="rs-demo">
+        <img id="pair-frame" width="512" height="256" src="{{ figures }}prompt-002.jpg" alt="Generated images from the selected prompt split">
+        <input id="prompts" aria-label="Share of the generation process guided by the spaniel prompt" type="range" value="2" min="0" max="5" step="1" hidden>
+        <div class="rs-legend"><span id="vol">60% volcanoes</span><span id="dog">40% spaniel</span></div>
+      </div>
+      <div>
+        <h4>Change the timing</h4>
+        <p>The first prompt describes a fantasy photo of volcanoes. The second describes a King Charles spaniel. <span class="rs-instruction" hidden>Move the slider to choose when to switch prompts.</span></p>
+        <p>Each pair comes from a separate experiment in <a href="{{ site.data.work_icons.guidance.source }}">Figure 5a</a>.</p>
+      </div>
+    </div>
+  </li>
+</ol>

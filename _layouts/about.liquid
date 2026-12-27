@@ -9,14 +9,12 @@ layout: default
       <p class="rs-lead">{{ page.intro | escape }}</p>
       <div class="rs-bio">{{ content }}</div>
       <div class="rs-contact">
-        <a class="rs-button" href="{{ '/assets/pdf/Resume_Professional.pdf' | relative_url }}" download="Rajesh_Shrestha_CV.pdf">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Download CV
-        </a>
+        <a class="rs-button" href="{{ '/assets/pdf/Resume_Professional.pdf' | relative_url }}">View CV (PDF)</a>
         <div class="rs-social">
-          <a href="mailto:{{ site.email }}"><i aria-hidden="true" class="fa-regular fa-envelope"></i>Email</a>
-          <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}" aria-label="Google Scholar"><i aria-hidden="true" class="ai ai-google-scholar"></i>Scholar</a>
-          <a href="https://github.com/{{ site.github_username }}"><i aria-hidden="true" class="fa-brands fa-github"></i>GitHub</a>
-          <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/"><i aria-hidden="true" class="fa-brands fa-linkedin"></i>LinkedIn</a>
+          <a href="mailto:{{ site.email }}">Email me</a>
+          <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
+          <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+          <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}" aria-label="Google Scholar">Scholar</a>
         </div>
       </div>
     </div>
@@ -34,7 +32,7 @@ layout: default
       <a class="rs-more" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
     </div>
     <div class="rs-papers rs-featured">
-      {% bibliography --template research-paper --group_by none --query @*[featured=true]* %}
+      {% include selected-work.liquid %}
     </div>
   </section>
 
