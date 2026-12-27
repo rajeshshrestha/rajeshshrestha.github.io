@@ -3,11 +3,9 @@
 {% assign venue = entry.journal | default: entry.booktitle | default: 'arXiv preprint' %}
 {% assign paper_url = entry.html | default: entry.url %}
 {% if entry.doi %}{% assign paper_url = entry.doi | prepend: 'https://doi.org/' %}{% endif %}
-<article class="rs-paper" id="{{ entry.key | slugify }}">
-  {% if page.url == '/' and entry.plate %}
-    <a class="rs-plate" href="{{ paper_url }}" tabindex="-1" aria-hidden="true">
-      <img width="320" height="180" src="{{ entry.plate | prepend: '/assets/img/research/' | append: '.svg' | relative_url }}" alt="" loading="lazy">
-    </a>
+<article class="rs-paper{% if entry.plate %} rs-illustrated{% endif %}" id="{{ entry.key | slugify }}">
+  {% if entry.plate %}
+    {% include work-icon.liquid kind=entry.plate url=paper_url name=entry.title %}
   {% endif %}
   <div>
     <div class="rs-eyeline">

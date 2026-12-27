@@ -1,0 +1,23 @@
+{% comment %}The annotator, examples and learner exchange in Fig. 1 of the PACMMOD paper.{% endcomment %}
+<g class="work-line" stroke-width="2.2">
+  <path d="M16 86v-6c0-19 40-19 40 0v6z" fill="var(--work-tint)"/>
+  <circle cx="36" cy="49" r="12" fill="var(--work-paper)"/>
+  <path d="M24 48q0-15 14-13t10 13l-9-7-6 5z" fill="currentColor"/>
+  <path d="M61 43H166m-99-5-6 5 6 5M166 89H61m99-5 6 5-6 5" stroke-dasharray="3 4" opacity=".4"/>
+  <g stroke="var(--work-teal)" stroke-width="1.4">
+    <path d="M182 45L202 34 221 53 202 69 182 45V82L202 69 221 87 182 82 221 53M202 34V69"/>
+    {% for node in (0..4) %}{% assign xy = '182-45,202-34,221-53,202-69,182-82' | split: ',' %}{% assign point = xy[node] | split: '-' %}
+      <circle cx="{{ point[0] }}" cy="{{ point[1] }}" r="5.5" fill="var(--work-paper)"/>
+    {% endfor %}
+    <circle class="work-learn" cx="221" cy="87" r="6" fill="var(--work-teal)"/>
+  </g>
+  <g class="work-sample" stroke-width="1.7">
+    <rect x="102" y="30" width="28" height="26" rx="3" fill="var(--work-paper)"/>
+    <path d="M109 38h14m-14 6h9m-9 6h12"/>
+  </g>
+  <g class="work-label" stroke="var(--work-teal)">
+    <circle cx="116" cy="89" r="13" fill="var(--work-paper)"/>
+    <path d="M110 89l4 4 8-9" stroke-width="2.7"/>
+  </g>
+</g>
+<text x="36" y="120">Annotator</text><text x="201" y="120">Learner</text>

@@ -1,11 +1,11 @@
 ---
 layout: post
-cover: /assets/img/research/sampling.svg
+work_icon: sampling
 experiments: true
 title: "From Random Draws to Hamiltonian Monte Carlo"
 date: 2024-02-24 09:00:00-0800
 author: Rajesh Shrestha
-description: "Why did a random walk that accepted 84% of its proposals explore so little of a two-dimensional Gaussian?"
+description: "Why did a random walk that accepted more than four out of five proposals explore so little of a two-dimensional Gaussian?"
 tags: probability sampling monte-carlo
 categories: research
 related_posts: false
@@ -20,7 +20,7 @@ _styles: |
   @media (max-width: 640px) { .sampling-comparison { grid-template-columns: 1fr; } }
 ---
 
-In one of my probability theory experiments, a random walk accepted **about 84% of its proposals**. Yet the path covered only a short stretch of the distribution.
+In one of my probability theory experiments, a random walk accepted **820 of its 999 proposals**. Yet the path covered only a short stretch of the distribution.
 
 The target was a two-dimensional Gaussian. Its two coordinates had a correlation of $$0.995$$, so most of the probability lay along a thin diagonal ridge. Here is what happened when I tried two different ways of moving along it.
 
@@ -150,7 +150,7 @@ $$
 
 The normalizing constant cancels. If I reject a proposal, I record the current state again. Those repetitions count toward the average. Dropping them would generally change the distribution represented by the chain.
 
-I first tried a circular Gaussian with covariance $$2I$$, then switched to the Gaussian in the opening plots. Its covariance matrix was
+I first tried a circular Gaussian with identity covariance, then switched to the Gaussian in the opening plots. Its covariance matrix was
 
 $$
 \Sigma=
@@ -162,7 +162,9 @@ $$
 
 The distribution is symmetric about the origin. What makes it difficult is the difference in scale along its two diagonals. The variances along those directions are $$39.9$$ and $$0.1$$. In units of standard deviation, the ridge is **about 20 times longer than it is wide**.
 
-With a disk of radius $$0.3$$, the chain accepted about 84% of proposals. Most of those moves were tiny compared with the length of the ridge. Increasing the radius to $$0.7$$ helped the chain travel farther, but the rejection rate rose from about 16% to 26%. A bigger disk also proposes more moves across the narrow direction, where the density drops quickly.
+With a disk of radius $$0.3$$, the chain accepted about 82% of proposals. Most of those moves were tiny compared with the length of the ridge. Increasing the radius to $$0.7$$ helped the chain travel farther, but the rejection rate rose from about 18% to 34%. A bigger disk also proposes more moves across the narrow direction, where the density drops quickly.
+
+I counted proposals using the [original notebook](https://github.com/rajeshshrestha/SamplingMethods/blob/698ebc7dc3ef95b9ffb0d5193bc3184663f0807f/Simulate.ipynb). Each run includes the initial state and 999 proposals. A rejected move adds an extra point to the drawing when the path returns to the previous state. Counting only the proposals gives 179 rejections at radius $$0.3$$ and 341 at radius $$0.7$$.
 
 In the next three experiments, each chain starts at the origin. The lower trace tracks the position along the diagonal, $$(X_1+X_2)/\sqrt{2}$$. Its variance under the target is $$20(1+\rho)$$. The running estimate includes every state after the start, even when the chain stays put.
 
@@ -228,7 +230,7 @@ $$
 \min\{1,\exp[H(x,r)-H(x',r')]\}.
 $$
 
-I used 100 leapfrog steps per proposal, with a step size of $$0.1$$ for the circular Gaussian and $$0.05$$ for the correlated one. That's how the second path in the opening comparison was generated. The step size controls the integration error, and the trajectory length affects how far a proposal can travel. [Stan's HMC documentation](https://mc-stan.org/docs/reference-manual/mcmc.html) explains the tuning tradeoffs in detail.
+I used 100 leapfrog steps per proposal, with a step size of $$0.1$$ for a circular Gaussian with covariance $$2I$$ and $$0.05$$ for the correlated one. That's how the second path in the opening comparison was generated. The step size controls the integration error, and the trajectory length affects how far a proposal can travel. [Stan's HMC documentation](https://mc-stan.org/docs/reference-manual/mcmc.html) explains the tuning tradeoffs in detail.
 
 In this experiment the mass matrix is the identity. One step draws a new momentum, follows the orange trajectory, and tests its endpoint. The intermediate leapfrog positions help generate the proposal. Only the state after the acceptance test enters the trace.
 

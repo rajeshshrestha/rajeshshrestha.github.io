@@ -2,7 +2,7 @@
   {% for project in site.data.research_code %}
     {% assign repository = site.github_username | prepend: 'https://github.com/' | append: '/' | append: project.repo %}
     <section class="rs-project">
-      <i class="fa-solid {{ project.icon }}" aria-hidden="true"></i>
+      {% include work-icon.liquid kind=project.icon url=repository name=project.title %}
       <div>
         <h2><a href="{{ repository }}">{{ project.title }}</a></h2>
         <p>{{ project.description }}</p>

@@ -1,0 +1,26 @@
+# Original experiment panels link to their full figures. The remaining icons
+# are method diagrams, so their links come from the corresponding listing.
+denoising:
+  description: "Motion deblurring. The comparison reveals the AC-DC reconstruction beside the blurred input."
+  source: https://arxiv.org/pdf/2603.10281#page=9
+  credit: "Figure 4 · Taming Score-Based Denoisers in ADMM"
+radio:
+  description: "Sparse observations and the FactorDPS radio map recovered from 1% of locations."
+  source: https://arxiv.org/pdf/2610.15980#page=10
+  credit: "Figure 6b · Completing Radio Map Tensors"
+guidance:
+  description: "Pairs of generated images for six different times of switching the text prompt from volcanoes to a spaniel."
+  source: https://arxiv.org/pdf/2312.13253#page=8
+  credit: "Figure 5a · Conditional Image Generation"
+channel:
+  description: "A base station transmits pilots through multiple paths and a phone returns quantized feedback."
+spectrum:
+  description: "Measurements taken between grid points reveal spatial variations in signal strength."
+training:
+  description: "An annotator inspects examples and sends labels back to a learning algorithm."
+trainers:
+  description: "A trainer revises a rule after inspecting more examples."
+gradient:
+  description: "Two optimization paths approach a minimum along an elongated quadratic valley."
+sampling:
+  description: "Hamiltonian Monte Carlo trajectories follow a correlated Gaussian distribution."

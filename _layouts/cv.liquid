@@ -8,8 +8,12 @@ layout: default
     <a class="rs-button" href="{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}" download="Rajesh_Shrestha_CV.pdf"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i>Download CV</a>
   </header>
   <nav class="rs-jump" aria-label="CV sections">
-    <a href="#education">Education</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#honors">Honors</a>
+    <a href="#interests">Research interests</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#honors">Honors</a>
   </nav>
+  <section id="interests">
+    <h2>Research interests</h2>
+    <p>{{ cv.interests | map: 'name' | join: ' · ' }}</p>
+  </section>
   <section id="education">
     <h2>Education</h2>
     {% for entry in cv.education %}

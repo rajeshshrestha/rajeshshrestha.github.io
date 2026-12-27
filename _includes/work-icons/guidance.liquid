@@ -1,0 +1,7 @@
+{% comment %}Shrestha and Xie, Fig. 5a. Each pair is a separate experiment, not an intermediate diffusion step.{% endcomment %}
+{% for step in (0..5) %}
+  <image class="work-prompt" style="--step: {{ step }}" href="{{ figure_base }}prompt-00{{ step }}.jpg" x="19" y="7" width="202" height="101"/>
+{% endfor %}
+<rect x="19" y="111" width="202" height="3" fill="#3b9b67"/>
+<rect class="work-prompt-bar" x="19" y="111" width="202" height="3" fill="#d58536"/>
+<text x="19" y="129" text-anchor="start">Volcanoes</text><text x="221" y="129" text-anchor="end">Spaniel</text>

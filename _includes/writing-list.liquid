@@ -1,7 +1,10 @@
 {% assign articles = include.posts | default: site.posts %}
 {% for post in articles limit: include.limit %}
-  <article class="rs-essay{% unless post.cover %} rs-text-only{% endunless %}">
-    {% if post.cover %}
+  <article class="rs-essay{% unless post.cover or post.work_icon %} rs-text-only{% endunless %}">
+    {% if post.work_icon %}
+      {% assign article_url = post.url | relative_url %}
+      {% include work-icon.liquid kind=post.work_icon url=article_url name=post.title %}
+    {% elsif post.cover %}
       <a href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.cover | relative_url }}" width="320" height="180" alt="" loading="lazy"></a>
     {% endif %}
     <div>
